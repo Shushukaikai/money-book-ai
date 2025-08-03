@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Money Book 涨势评分</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: "PingFang SC", sans-serif; text-align: center; padding: 40px; background: #fffbe6; }
+    input, button { font-size: 1.2em; padding: 10px; border-radius: 6px; border: none; margin: 10px; }
+    input { width: 200px; }
+    button { background-color: gold; color: #222; font-weight: bold; }
+    #result { margin-top: 30px; font-size: 1.5em; color: #006400; }
+  </style>
+</head>
+<body>
+  <h1>💰 Money Book AI 涨势评分</h1>
+  <p>输入股票代码（如 AAPL / TSLA / MSFT）</p>
+  <input id="symbol" placeholder="输入股票代码">
+  <button onclick="getScore()">预测涨势</button>
+  <div id="result"></div>
+
+  <script>
+    async function getScore() {
+      const symbol = document.getElementById("symbol").value;
+      const res = await fetch("/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ symbol })
+      });
+      const data = await res.json();
+      const r = document.getElementById("result");
+      if (data.score !== undefined) {
+        r.innerHTML = `📈 ${data.symbol} 涨势评分：<b>${data.score}</b>`;
+      } else {
+        r.innerHTML = "❌ 错误：" + (data.error || "无法获取数据");
+      }
+    }
+  </script>
+</body>
+</html>
